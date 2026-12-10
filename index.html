@@ -2,35 +2,446 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liftlore Support</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Liftlore: the lifting log that picks your weight</title>
+<meta name="description" content="Liftlore is a free progressive overload lifting log for iPhone and Apple Watch. It builds your program, picks your weights and adds weight when you earn it. No account, no ads, no tracking.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<!-- Once Liftlore is live, add the Smart App Banner with the real App Store ID:
+<meta name="apple-itunes-app" content="app-id=0000000000"> -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Liftlore: the lifting log that picks your weight">
+<meta property="og:description" content="Free progressive overload tracker for iPhone and Apple Watch. No account, no ads, no tracking.">
+<meta property="og:url" content="https://jdub7795.github.io/overload-app/">
+<meta property="og:image" content="https://jdub7795.github.io/overload-app/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-:root{color-scheme:light dark;--fg:#1c1c1e;--muted:#6e6e73;--bg:#fff;--accent:#f26b1d;--card:#f2f2f7}
-@media (prefers-color-scheme:dark){:root{--fg:#f5f5f7;--muted:#a1a1a6;--bg:#000;--card:#1c1c1e}}
+:root{--bg:#000;--fg:#f5f5f7;--muted:#a1a1a6;--line:#2c2c2e;--card:#111113;--card2:#1c1c1e;--ember:#ff6a33;--ember-deep:#5c220c;--ok:#30d158}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
-main{max-width:680px;margin:0 auto;padding:40px 22px 64px}
-h1{font-size:34px;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
-h2{font-size:21px;margin:32px 0 8px}
-p,li{color:var(--fg)}
-.muted{color:var(--muted)}
-ul{padding-left:22px}
-li{margin:6px 0}
-a{color:var(--accent);text-decoration:none}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+a{color:var(--ember);text-decoration:none}
 a:hover{text-decoration:underline}
-.card{background:var(--card);border-radius:16px;padding:18px 20px;margin:24px 0}
-footer{margin-top:48px;font-size:14px;color:var(--muted)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.ember{color:var(--ember)}
+.muted{color:var(--muted)}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.06)}
+header.nav .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);font-weight:700;font-size:19px;letter-spacing:-.01em}
+.brand img{width:30px;height:30px;border-radius:7px}
+.brand:hover{text-decoration:none}
+header.nav nav{margin-left:auto;display:flex;gap:22px;font-size:15px}
+header.nav nav a{color:var(--muted)}
+header.nav nav a:hover{color:var(--fg);text-decoration:none}
+@media (max-width:640px){header.nav nav a.hide-sm{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:72px 0 0}
+.hero:before{content:"";position:absolute;left:50%;top:-520px;width:1400px;height:900px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--ember-deep),transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,68px);line-height:1.04;letter-spacing:-.035em;margin:18px 0 18px;font-weight:800}
+.hero p.lead{font-size:clamp(18px,2.1vw,21px);color:#d1d1d6;max-width:30em;margin:0 0 28px}
+.hero .icon{width:84px;height:84px;border-radius:19px;box-shadow:0 10px 40px rgba(255,106,51,.35)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:14px;font-weight:600;font-size:17px}
+.btn:hover{text-decoration:none}
+.btn-primary{background:var(--ember);color:#fff}
+.btn-primary:hover{background:#ff7d4d}
+.btn-ghost{background:var(--card2);color:var(--fg)}
+.btn-ghost:hover{background:#2c2c2e}
+.btn svg{width:20px;height:20px}
+.fine{font-size:14px;color:var(--muted);margin-top:14px}
+.hero-shots{position:relative;height:620px}
+.hero-shots img{position:absolute;width:300px;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+.hero-shots .back{right:190px;top:70px;width:270px}
+.hero-shots .front{right:0;top:0}
+@media (max-width:860px){
+  .hero{padding-top:44px}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-shots{height:auto;display:flex;justify-content:center;gap:14px;margin-top:8px}
+  .hero-shots img,.hero-shots .back{position:static;width:46%;max-width:280px}
+  .hero-shots .back{margin-top:40px}
+}
+
+/* sections */
+section{padding:96px 0}
+section.tight{padding:64px 0}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);margin:0 0 10px}
+h2{font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
+h3{font-size:21px;line-height:1.25;margin:0 0 8px;letter-spacing:-.01em}
+.sub{font-size:19px;color:#c7c7cc;max-width:36em;margin:0}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,106,51,.15);color:var(--ember);font-weight:700;margin-bottom:16px}
+.step p{margin:0;color:#c7c7cc}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* feature rows */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+.feature:first-of-type{border-top:0}
+.feature.flip .shots{order:-1}
+.feature ul{list-style:none;padding:0;margin:20px 0 0}
+.feature li{position:relative;padding-left:28px;margin:10px 0;color:#d1d1d6}
+.feature li:before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:3px;background:var(--ember)}
+.shots{display:flex;justify-content:center;gap:16px}
+.shots img{width:48%;max-width:270px;filter:drop-shadow(0 24px 48px rgba(0,0,0,.55))}
+.shots.single img{width:62%;max-width:300px}
+.shots.watch{align-items:center}
+.shots.watch img{width:31%;max-width:190px}
+.shots .tv{width:100%;max-width:520px;border-radius:12px;border:6px solid #2c2c2e}
+.pro-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:6px;background:rgba(255,106,51,.15);color:var(--ember);vertical-align:middle;margin-left:6px}
+@media (max-width:860px){.feature{grid-template-columns:1fr;gap:28px}.feature.flip .shots{order:0}}
+
+/* more grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.tile h3{font-size:18px}
+.tile p{margin:0;color:var(--muted);font-size:16px}
+@media (max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.grid{grid-template-columns:1fr}}
+
+/* privacy band */
+.privacy-band{background:linear-gradient(180deg,#0b0b0c,#000);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.privacy-band h2{font-size:clamp(34px,5vw,56px)}
+.privacy-band .sub{margin:0 auto}
+.label{display:inline-flex;gap:12px;align-items:center;margin-top:28px;padding:14px 20px;border-radius:14px;background:var(--card2);text-align:left}
+.label svg{width:28px;height:28px;flex:none}
+.label strong{display:block}
+.label span{color:var(--muted);font-size:15px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:40px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.plan.pro{border-color:rgba(255,106,51,.55);background:linear-gradient(180deg,rgba(255,106,51,.10),var(--card) 45%)}
+.plan h3{font-size:24px}
+.price{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
+.plan ul{list-style:none;padding:0;margin:22px 0 0}
+.plan li{position:relative;padding-left:28px;margin:9px 0;color:#d1d1d6}
+.plan li:before{content:"";position:absolute;left:2px;top:.35em;width:16px;height:16px;background:no-repeat center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23ff6a33' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.prices div{background:rgba(255,255,255,.04);border-radius:14px;padding:14px;text-align:center}
+.prices b{display:block;font-size:22px}
+.prices span{font-size:13px;color:var(--muted)}
+@media (max-width:760px){.plans{grid-template-columns:minmax(0,1fr)}.plan{padding:24px 20px}.prices{gap:6px}.prices div{padding:12px 4px}.prices b{font-size:19px}}
+
+/* faq */
+.faq{max-width:760px;margin-top:28px}
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--ember);font-size:24px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:#c7c7cc;margin:12px 0 0}
+
+/* support + footer */
+.support{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.support .tile{padding:28px}
+@media (max-width:760px){.support{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:36px 0 56px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer nav{display:flex;gap:20px}
+footer nav a{color:var(--muted)}
+footer small{display:block;width:100%;font-size:12px;color:#6e6e73}
 </style>
 </head>
 <body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icon-180.png" alt="">Liftlore</a>
+    <nav>
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#pricing">Pricing</a>
+      <a href="#support">Support</a>
+      <a href="press.html">Press</a>
+    </nav>
+  </div>
+</header>
+
 <main>
-<h1>Liftlore</h1>
-<p class="muted">Strength training, mobility and nutrition for iPhone and Apple Watch.</p>
-<div class="card">
-<h2 style="margin-top:0">Support</h2>
-<p style="margin-bottom:0">Questions or problems? Email <a href="mailto:overloadapp@icloud.com">overloadapp@icloud.com</a></p>
-</div>
-<p><a href="privacy.html">Privacy Policy</a></p>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <img class="icon" src="img/icon-180.png" alt="Liftlore app icon" width="84" height="84">
+      <h1>The lifting log that <span class="ember">picks your weight.</span></h1>
+      <p class="lead">Tell Liftlore your goal and how many days you can train. It builds your program, sets your starting weights, and adds weight when you've earned it. For iPhone and Apple Watch.</p>
+      <div class="cta">
+        <!-- LAUNCH: on Jan 19 swap this button's href for the App Store link and its text for "Download on the App Store". -->
+        <!-- BETA: once the public TestFlight link exists (Dec 18), paste it into the href below. -->
+        <a class="btn btn-primary" href="#beta" id="primary-cta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+          Join the free beta
+        </a>
+        <a class="btn btn-ghost" href="#features">See how it works</a>
+      </div>
+      <p class="fine">Free on the App Store from <strong>January 19, 2027</strong>. No account needed.</p>
+    </div>
+    <div class="hero-shots" aria-hidden="true">
+      <img class="back" src="img/today.webp" alt="" width="580" height="1237">
+      <img class="front" src="img/workout.webp" alt="" width="580" height="1237">
+    </div>
+  </div>
+</section>
+
+<section class="tight" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Progressive overload, done for you.</h2>
+    <p class="sub">Getting stronger means adding a little weight or a rep over time. Liftlore keeps track so you can just lift.</p>
+    <div class="steps">
+      <div class="step"><h3>Answer a few questions</h3><p>Your goal, experience and how many days you can train, at a full gym or with just dumbbells.</p></div>
+      <div class="step"><h3>Get a program with weights</h3><p>A 2, 3 or 4 day plan with starting weights for every lift, warm-up sets and plates per side.</p></div>
+      <div class="step"><h3>Lift, log, repeat</h3><p>Hit the top of your rep range and the weight goes up next time. Stall, and it resets you. Deloads are scheduled for you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="padding-top:24px">
+  <div class="wrap">
+
+    <div class="feature">
+      <div>
+        <p class="eyebrow">Fast logging</p>
+        <h2>Log a set in one tap.</h2>
+        <p class="sub">Your reps and weight are already filled in from the plan. Tap the check and the rest timer starts.</p>
+        <ul>
+          <li>Rest timer on your Lock Screen and in the Dynamic Island</li>
+          <li>Warm-up sets and plates per side worked out for you</li>
+          <li>Form cues for every lift, pounds or kilograms</li>
+          <li>Skip a lift or go easy on a sore joint and get a smart substitute</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <img src="img/workout.webp" alt="A workout in progress with sets logged and a rest timer running" width="580" height="1237" loading="lazy">
+        <img src="img/lockscreen.webp" alt="The rest timer as a Live Activity on the Lock Screen" width="580" height="1237" loading="lazy">
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <p class="eyebrow">Your program</p>
+        <h2>2, 3 or 4 days. Gym or dumbbells.</h2>
+        <p class="sub">Programs that work around your week, with 74 lifts to swap between when a machine is taken.</p>
+        <ul>
+          <li>Double progression with resets, deloads and 7-week training blocks</li>
+          <li>Swap any exercise for another that trains the same muscle</li>
+          <li>Starting weights from your experience, so day one isn't guesswork</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <img src="img/program.webp" alt="The program screen with days per week and equipment choices" width="580" height="1237" loading="lazy">
+        <img src="img/today.webp" alt="The Today screen with the next workout and activity rings" width="580" height="1237" loading="lazy">
+      </div>
+    </div>
+
+    <div class="feature">
+      <div>
+        <p class="eyebrow">Progress</p>
+        <h2>Watch your strength climb.</h2>
+        <p class="sub">See your estimated max rise for every lift, and every personal record along the way.</p>
+        <ul>
+          <li>Strength charts and a record timeline for every lift <span class="pro-tag">PRO</span></li>
+          <li>Recent bests, weekly set counts and full workout history</li>
+          <li>Share a clean workout card when you finish</li>
+        </ul>
+      </div>
+      <div class="shots single">
+        <img src="img/progress.webp" alt="Strength charts for bench press, back squat and overhead press" width="580" height="1237" loading="lazy">
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <p class="eyebrow">Apple Watch <span class="pro-tag">PRO</span></p>
+        <h2>Leave your phone in your bag.</h2>
+        <p class="sub">See the next set, log reps from your wrist, and track heart rate and calories like a workout should.</p>
+        <ul>
+          <li>Starts from your iPhone's plan, stays in sync</li>
+          <li>Heart rate and active calories during the session</li>
+          <li>Saves the finished workout to Apple Health</li>
+        </ul>
+      </div>
+      <div class="shots watch">
+        <img src="img/upnext.webp" alt="Apple Watch showing the next workout" width="312" height="377" loading="lazy">
+        <img src="img/set.webp" alt="Apple Watch logging reps for a set" width="312" height="377" loading="lazy">
+        <img src="img/done.webp" alt="Apple Watch after the workout is saved" width="312" height="377" loading="lazy">
+      </div>
+    </div>
+
+    <div class="feature">
+      <div>
+        <p class="eyebrow">Off days and home days</p>
+        <h2>Mobility, and HIIT with no gear.</h2>
+        <p class="sub">Guided mobility routines for rest days, and home interval workouts you can put on your TV.</p>
+        <ul>
+          <li>Animated demos and a hold timer that switches sides for you</li>
+          <li>Range checks to see your flexibility improve</li>
+          <li>Tabata, EMOM, AMRAP and circuits, one free and the rest in Pro <span class="pro-tag">PRO</span></li>
+          <li>AirPlay or plug in for a big-screen timer; your phone is the remote</li>
+        </ul>
+      </div>
+      <div class="shots">
+        <img src="img/mobility.webp" alt="A guided mobility routine with a hold timer" width="580" height="1237" loading="lazy">
+        <img src="img/hiit.webp" alt="A home HIIT interval timer" width="580" height="1237" loading="lazy">
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <p class="eyebrow">Nutrition</p>
+        <h2>Calories that adjust as you lean out.</h2>
+        <p class="sub">Targets from your stats, training days and steps that follow your trend weight, not the daily noise.</p>
+        <ul>
+          <li>Calorie and protein targets with a safe calorie floor</li>
+          <li>Weigh-ins and waist measurements with a 7-day trend</li>
+          <li>Daily habits for protein, steps, sleep and creatine, checked off from Apple Health</li>
+        </ul>
+      </div>
+      <div class="shots single">
+        <img src="img/cut.webp" alt="The Cut screen with weight trend and daily targets" width="580" height="1237" loading="lazy">
+      </div>
+    </div>
+
+    <h3 style="margin-top:40px;font-size:24px">And the details you'd expect</h3>
+    <div class="grid">
+      <div class="tile"><h3>Widgets</h3><p>Next workout, weekly streak and weight trend on your Home and Lock Screen.</p></div>
+      <div class="tile"><h3>Siri and Shortcuts</h3><p>Start today's workout or log a weigh-in by voice.</p></div>
+      <div class="tile"><h3>Bring your history</h3><p>Import a CSV export from Strong or Hevy and keep your records.</p></div>
+      <div class="tile"><h3>Apple Health</h3><p>Workouts, mobility and weigh-ins saved to Health, if you want.</p></div>
+      <div class="tile"><h3>iCloud backup</h3><p>Backed up to your own iCloud and restored on a new phone.</p></div>
+      <div class="tile"><h3>Fresh accessories <span class="pro-tag">PRO</span></h3><p>Accessory lifts rotate each training block so things stay interesting.</p></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="privacy-band" id="privacy">
+  <div class="wrap">
+    <p class="eyebrow">Private by design</p>
+    <h2>No account. No ads.<br><span class="ember">No tracking.</span></h2>
+    <p class="sub">Liftlore has no servers. Your workouts stay on your devices, in your own iCloud and in Apple Health. The developer never sees your data.</p>
+    <div class="label">
+      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="13" stroke="#30d158" stroke-width="2"/><path d="M8.5 14.5l3.5 3.5 7.5-8" stroke="#30d158" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><strong>Data Not Collected</strong><span>App Store privacy label</span></div>
+    </div>
+    <p style="margin-top:22px"><a href="privacy.html">Read the privacy policy</a></p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h2>Free to lift. Pro if you want more.</h2>
+    <p class="sub">Everything you need to train and progress is free, with no limits on workouts or history.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Liftlore</h3>
+        <div class="price">Free</div>
+        <p class="muted" style="margin:0">Forever, no account</p>
+        <ul>
+          <li>Programs, auto progression and deloads</li>
+          <li>Unlimited workouts and history</li>
+          <li>Rest timer, Live Activity and widgets</li>
+          <li>Plate calculator and warm-up sets</li>
+          <li>Guided mobility and range checks</li>
+          <li>Nutrition targets, weigh-ins and habits</li>
+          <li>Import, Siri, Apple Health and iCloud backup</li>
+          <li>One home HIIT workout</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>Liftlore Pro</h3>
+        <div class="price">7 days free</div>
+        <p class="muted" style="margin:0">With the yearly plan</p>
+        <ul>
+          <li>Apple Watch app with heart rate and calories</li>
+          <li>Every home HIIT workout and the TV view</li>
+          <li>Strength charts and records for every lift</li>
+          <li>Fresh accessory lifts every block</li>
+        </ul>
+        <div class="prices">
+          <div><b>$3.99</b><span>per month</span></div>
+          <div><b>$24.99</b><span>per year</span></div>
+          <div><b>$59.99</b><span>once, for life</span></div>
+        </div>
+        <p class="fine">US prices; the App Store shows yours. Yearly and lifetime work with Family Sharing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight" id="beta">
+  <div class="wrap">
+    <div class="tile" style="padding:34px;text-align:center;background:linear-gradient(180deg,rgba(255,106,51,.12),var(--card))">
+      <p class="eyebrow">Public beta</p>
+      <h2 style="font-size:clamp(28px,3.6vw,40px)">Try it before launch.</h2>
+      <p class="sub" style="margin:0 auto 24px">The free TestFlight beta opens December 18 and runs until launch. Beta testers who send feedback get a year of Pro, on us.</p>
+      <div class="cta" style="justify-content:center">
+        <!-- BETA: replace href with the public TestFlight link (https://testflight.apple.com/join/XXXXXXXX). -->
+        <a class="btn btn-primary" href="mailto:overloadapp@icloud.com?subject=Liftlore%20beta">Email me to join</a>
+      </div>
+      <p class="fine">Needs iPhone with iOS 26 or later. Apple Watch optional.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <p class="eyebrow">Questions</p>
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details><summary>Do I need an account?</summary><p>No. Open the app, answer a few questions and start lifting. There's nothing to sign up for.</p></details>
+      <details><summary>Is it for beginners or experienced lifters?</summary><p>Both. Beginners get starting weights and a plan that adds weight for them. Experienced lifters get double progression, resets, deloads and 7-week blocks without doing the math.</p></details>
+      <details><summary>Can I use it with just dumbbells?</summary><p>Yes. Pick dumbbells when you set up and every program uses only dumbbell and bodyweight lifts.</p></details>
+      <details><summary>Pounds or kilograms?</summary><p>Either. Switch any time in Settings.</p></details>
+      <details><summary>Can I bring my history from another app?</summary><p>Yes. Liftlore can import a CSV export from Strong or Hevy. You pick which workouts to keep, and it all happens on your iPhone.</p></details>
+      <details><summary>What do I lose if I stop paying for Pro?</summary><p>Nothing you've logged. Your workouts and history stay, and the free app keeps working. Only the Pro features lock again.</p></details>
+      <details><summary>Is there an Android or iPad version?</summary><p>Not right now. Liftlore is made for iPhone and Apple Watch.</p></details>
+      <details><summary>Is this medical advice?</summary><p>No. Liftlore gives general fitness information. Check with a doctor before starting a new training or diet plan, especially if you have a health condition.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="tight" id="support">
+  <div class="wrap">
+    <p class="eyebrow">Support</p>
+    <h2>Need a hand?</h2>
+    <div class="support">
+      <div class="tile">
+        <h3>Questions or problems</h3>
+        <p>Email <a href="mailto:overloadapp@icloud.com">overloadapp@icloud.com</a>. A real person reads every message.</p>
+      </div>
+      <div class="tile">
+        <h3>Restore or manage Pro</h3>
+        <p>To restore Pro on a new phone, tap the gear on the Today screen, then Restore Purchases. To change or cancel a subscription, tap Manage Subscription in the same place, or go to the Settings app, tap your name, then Subscriptions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 John Wooldridge</span>
+    <nav>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="press.html">Press kit</a>
+      <a href="mailto:overloadapp@icloud.com">Contact</a>
+    </nav>
+    <small>Apple, Apple Watch, iPhone, iCloud and App Store are trademarks of Apple Inc. Strong and Hevy are trademarks of their owners; Liftlore isn't affiliated with them.</small>
+  </div>
+</footer>
+
 </body>
 </html>
